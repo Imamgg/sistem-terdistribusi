@@ -1,0 +1,182 @@
+{
+  "description": "Configuration untuk Parallel K-Means - All Steps Automation",
+  "version": "1.0",
+  "author": "Sistem Terdistribusi Project 2025-2026",
+
+  "datasets": [
+    {
+      "name": "tiny",
+      "filename": "data_tiny.npy",
+      "size": 25000,
+      "dimensions": 6,
+      "seed": 42,
+      "description": "Dataset kecil untuk testing cepat"
+    },
+    {
+      "name": "small",
+      "filename": "data_small.npy",
+      "size": 75000,
+      "dimensions": 8,
+      "seed": 42,
+      "description": "Dataset kecil untuk eksperimen dasar"
+    },
+    {
+      "name": "medium",
+      "filename": "data_medium.npy",
+      "size": 150000,
+      "dimensions": 12,
+      "seed": 42,
+      "description": "Dataset menengah untuk analisis performa"
+    },
+    {
+      "name": "large",
+      "filename": "data_large.npy",
+      "size": 300000,
+      "dimensions": 15,
+      "seed": 42,
+      "description": "Dataset besar untuk uji skalabilitas"
+    }
+  ],
+
+  "single_runs": [
+    {
+      "name": "quick_test",
+      "dataset": "tiny",
+      "processes": 2,
+      "clusters": 3,
+      "max_iters": 15,
+      "description": "Test cepat untuk verifikasi"
+    },
+    {
+      "name": "small_k3_p4",
+      "dataset": "small",
+      "processes": 4,
+      "clusters": 3,
+      "max_iters": 20,
+      "description": "Test dengan 3 cluster, 4 proses"
+    },
+    {
+      "name": "medium_k5_p4",
+      "dataset": "medium",
+      "processes": 4,
+      "clusters": 5,
+      "max_iters": 25,
+      "description": "Test dengan 5 cluster, 4 proses"
+    },
+    {
+      "name": "medium_k5_p8",
+      "dataset": "medium",
+      "processes": 8,
+      "clusters": 5,
+      "max_iters": 25,
+      "description": "Test dengan 5 cluster, 8 proses"
+    },
+    {
+      "name": "large_k8_p8",
+      "dataset": "large",
+      "processes": 8,
+      "clusters": 8,
+      "max_iters": 30,
+      "description": "Test dataset besar dengan 8 cluster"
+    }
+  ],
+
+  "benchmarks": [
+    {
+      "name": "tiny_scaling",
+      "dataset": "tiny",
+      "clusters": 3,
+      "process_counts": [1, 2, 4],
+      "repeats": 2,
+      "max_iters": 15,
+      "output_file": "benchmark_tiny.csv",
+      "description": "Benchmark cepat untuk testing"
+    },
+    {
+      "name": "small_scaling",
+      "dataset": "small",
+      "clusters": 3,
+      "process_counts": [1, 2, 4, 6],
+      "repeats": 3,
+      "max_iters": 20,
+      "output_file": "benchmark_small.csv",
+      "description": "Strong scaling test dengan dataset kecil"
+    },
+    {
+      "name": "medium_scaling",
+      "dataset": "medium",
+      "clusters": 5,
+      "process_counts": [1, 2, 4, 8],
+      "repeats": 3,
+      "max_iters": 25,
+      "output_file": "benchmark_medium.csv",
+      "description": "Strong scaling test dengan dataset menengah"
+    },
+    {
+      "name": "large_scaling",
+      "dataset": "large",
+      "clusters": 8,
+      "process_counts": [1, 2, 4, 8, 12],
+      "repeats": 3,
+      "max_iters": 30,
+      "output_file": "benchmark_large.csv",
+      "description": "Strong scaling test dengan dataset besar"
+    },
+    {
+      "name": "cluster_comparison",
+      "dataset": "medium",
+      "clusters": 3,
+      "process_counts": [4],
+      "repeats": 2,
+      "max_iters": 25,
+      "output_file": "benchmark_k3.csv",
+      "description": "Comparison dengan jumlah cluster berbeda"
+    }
+  ],
+
+  "monte_carlo": {
+    "enabled": true,
+    "points": 100000000,
+    "processes": 8,
+    "description": "Estimasi π menggunakan Monte Carlo paralel"
+  },
+
+  "experimental": {
+    "weak_scaling": {
+      "enabled": false,
+      "points_per_process": 25000,
+      "process_counts": [1, 2, 4, 8],
+      "description": "Weak scaling test (ukuran per proses konstan)"
+    },
+
+    "dimension_study": {
+      "enabled": false,
+      "base_size": 100000,
+      "dimensions": [5, 10, 20, 30],
+      "processes": 4,
+      "description": "Pengaruh dimensi data terhadap performa"
+    },
+
+    "cluster_study": {
+      "enabled": false,
+      "dataset": "medium",
+      "k_values": [3, 5, 8, 12],
+      "processes": 4,
+      "description": "Pengaruh jumlah cluster terhadap performa"
+    }
+  },
+
+  "output_settings": {
+    "keep_intermediate_files": true,
+    "generate_summary_report": true,
+    "create_comparison_plots": true,
+    "save_timing_data": true
+  },
+
+  "system_settings": {
+    "timeout_per_step": 600,
+    "max_memory_per_process": "2GB",
+    "preferred_mpi_processes": 8,
+    "python_executable": "python"
+  }
+}
